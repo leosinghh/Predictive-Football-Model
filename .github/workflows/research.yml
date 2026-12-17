@@ -1,0 +1,28 @@
+name: Historical forecast research
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/research.yml'
+permissions:
+  contents: read
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt
+      - run: python -m unittest -v
+      - run: python collect.py --refresh
+      - run: python backtest.py --test-start 2025-01-01
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: research-results
+          path: |
+            output/
+          retention-days: 7
