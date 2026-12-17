@@ -1,0 +1,2 @@
+# V0.3 historical experiment
+Run `pip install -r requirements.txt` and `python train.py output/matches.csv --output output/v03`. Training before 2023, calibration 2023–24, evaluation 2025 onward; evaluation period previously inspected and not a fresh holdout. CSVs here are local experiment results. Market benchmark outperforms the classifier. Saudi coverage missing. Source statistics availability varies; odds timing unverified. Serialized model and match-level predictions are generated locally rather than committed. No live feed or demonstrated betting advantage.
