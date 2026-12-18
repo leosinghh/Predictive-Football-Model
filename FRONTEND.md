@@ -5,7 +5,10 @@ Run locally:
     pip install -r requirements.txt
     streamlit run app.py
 
+Training dependencies are deliberately separate from the hosted application. The web dashboard only uses the precomputed snapshot.
+
 Rebuild the snapshot after acquiring and auditing fresh results:
+    pip install -r requirements-training.txt
     python build_snapshot.py output/matches.csv --as-of YYYY-MM-DD
     gzip -n -c forecast_snapshot.json | base64 -w0 > data/forecast_snapshot.json.gz.b64
 
