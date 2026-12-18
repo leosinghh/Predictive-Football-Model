@@ -5,10 +5,10 @@ Run locally:
     pip install -r requirements.txt
     streamlit run app.py
 
-Training dependencies are deliberately separate from the hosted application. The web dashboard only uses the precomputed snapshot.
+The hosted application installs the complete ML and research dependency stack, including scikit-learn 1.8.0, joblib and threadpoolctl. The current dashboard reads precomputed V0.3 model forecasts; it does not yet execute the fitted classifier interactively. The training and calibration code remains available in train.py and build_snapshot.py. CI tests the dashboard and exercises classifier training, calibration and serialization.
 
 Rebuild the snapshot after acquiring and auditing fresh results:
-    pip install -r requirements-training.txt
+    pip install -r requirements.txt
     python build_snapshot.py output/matches.csv --as-of YYYY-MM-DD
     gzip -n -c forecast_snapshot.json | base64 -w0 > data/forecast_snapshot.json.gz.b64
 

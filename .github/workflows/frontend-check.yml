@@ -3,6 +3,9 @@ on:
   push:
     paths:
       - app.py
+      - train.py
+      - build_snapshot.py
+      - test_ml_runtime.py
       - data/forecast_snapshot.json.gz.b64
       - requirements.txt
       - test_frontend.py
@@ -24,4 +27,5 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
       - run: pip install -r requirements.txt
-      - run: python -m unittest test_frontend -v
+      - run: python -m pip check
+      - run: python -m unittest test_frontend test_ml_runtime -v
