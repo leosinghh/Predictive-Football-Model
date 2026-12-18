@@ -1,0 +1,23 @@
+name: Frontend smoke test
+on:
+  push:
+    paths:
+      - app.py
+      - data/forecast_snapshot.json.gz.b64
+      - requirements.txt
+      - test_frontend.py
+      - .github/workflows/frontend-check.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt
+      - run: python -m unittest test_frontend -v
